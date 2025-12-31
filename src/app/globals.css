@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFF8E7;
+  --foreground: #2D3436;
+  --primary: #6C5CE7;
+  --secondary: #00B894;
+  --accent: #FDCB6E;
+  --danger: #E17055;
+  --success: #00B894;
+}
+
+body {
+  background: linear-gradient(135deg, #FFF8E7 0%, #FFE8D6 100%);
+  color: var(--foreground);
+  font-family: 'Comic Sans MS', 'Chalkboard', 'Comic Neue', cursive, sans-serif;
+  min-height: 100vh;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-bounce-custom {
+  animation: bounce 0.5s ease-in-out;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.3s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: pop 0.4s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 2rem;
+  font-size: 1.25rem;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(108, 92, 231, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.card {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.alphabet-tile {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: white;
+  cursor: grab;
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.alphabet-tile:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+}
+
+.alphabet-tile.dragging {
+  cursor: grabbing;
+  transform: scale(1.1);
+  box-shadow: 0 10px 30px rgba(108, 92, 231, 0.5);
+}
+
+.drop-zone {
+  width: 90px;
+  height: 90px;
+  border: 4px dashed #A29BFE;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(108, 92, 231, 0.1);
+  transition: all 0.3s ease;
+}
+
+.drop-zone.active {
+  border-color: #00B894;
+  background: rgba(0, 184, 148, 0.2);
+  transform: scale(1.05);
+}
+
+.drop-zone.correct {
+  border-color: #00B894;
+  background: rgba(0, 184, 148, 0.3);
+}
+
+.drop-zone.incorrect {
+  border-color: #E17055;
+  background: rgba(225, 112, 85, 0.3);
+}
+
+.stage-card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stage-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.feedback-box {
+  background: linear-gradient(135deg, #FFEAA7 0%, #FDCB6E 100%);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(253, 203, 110, 0.4);
+}
+
+.feedback-box::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 30px;
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 15px solid #FFEAA7;
+}
+
+.input-field {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 3px solid #E0E0E0;
+  border-radius: 1rem;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #6C5CE7;
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.2);
+}
